@@ -1,0 +1,1054 @@
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nur Balla - Software Engineer Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%);
+        }
+
+        /* Enhanced animations */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            0% { opacity: 0; transform: translateX(-100px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInRight {
+            0% { opacity: 0; transform: translateX(100px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.8); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text-cyan {
+            background: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            color: #1f2937;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Navigation active state */
+        .nav-active {
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+        }
+
+    </style>
+
+  </head>
+
+
+
+  <body class="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 text-white">
+
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0">
+      <div class="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-float"></div>
+      <div class="absolute top-1/2 right-0 w-96 h-96 bg-white/15 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+      <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-white/10 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass sticky top-0 z-50 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <div class="flex items-center space-x-3">
+            <h1 class="text-2xl font-bold gradient-text">Nur Balla</h1>
+          </div>
+          
+          <nav class="hidden md:flex space-x-8">
+            <a href="#home" class="nav-link text-white/80 hover:text-white transition-all duration-300 hover:scale-105">Home</a>
+            <a href="#about" class="nav-link text-white/80 hover:text-white transition-all duration-300 hover:scale-105">About</a>
+            <a href="#skills" class="nav-link text-white/80 hover:text-white transition-all duration-300 hover:scale-105">Skills</a>
+            <a href="#education" class="nav-link text-white/80 hover:text-white transition-all duration-300 hover:scale-105">Education</a>
+            <a href="#activities" class="nav-link text-white/80 hover:text-white transition-all duration-300 hover:scale-105">Activities</a>
+            <a href="#contact" class="px-6 py-2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-medium hover:from-blue-700 hover:to-cyan-700 transition-all duration-300">Contact</a> 
+          </nav>
+          
+          <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-white/80 hover:text-white transition-colors">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+      <!-- Hero Section -->
+      <section id="home" class="min-h-screen flex items-center justify-center relative z-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Content -->
+            <div class="animate-slideInLeft">
+              <div class="space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                  <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                  <span class="text-white/80 text-sm">Available for work</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold">
+                  <span class="block text-white/60 mb-2">Hello, I'm</span>
+                  <span class="gradient-text block">Nur Balla</span>
+                </h1>
+                
+                <div class="text-2xl text-white/80 font-medium">
+                  <span class="code-font bg-white/10 px-3 py-1 rounded-lg">Software Engineer</span>
+                </div>
+                
+                <p class="text-lg text-white/70 leading-relaxed max-w-lg">
+                  A highly motivated and passionate Computer Science graduate with expertise in programming, software development, object-oriented design, and software testing.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                  <a href="#contact" class="px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold inline-flex items-center hover:from-blue-700 hover:to-cyan-700 transition-all duration-300">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Get In Touch
+                  </a>
+                  <a href="assets/BALLA-CV.docx" download class="glass px-8 py-3 rounded-xl text-white font-semibold inline-flex items-center hover:bg-white/20 transition-all">
+                    <i class="fas fa-download mr-2"></i>
+                    Download CV
+                  </a>
+                </div>
+                
+                <div class="flex space-x-4">
+                  <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-all">
+                    <i class="fab fa-github text-white"></i>
+                  </a>
+                  <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-all">
+                    <i class="fab fa-linkedin text-white"></i>
+                  </a>
+                  <a href="#" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-white/20 transition-all">
+                    <i class="fab fa-twitter text-white"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side - Profile Image -->
+            <div class="flex justify-center lg:justify-end animate-slideInRight">
+              <div class="relative">
+                <div class="w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-2xl animate-glow">
+                  <img src="assets/images/Myprofile.png" alt="Nur Balla." class="w-full h-full object-contain object-top">
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">About Me</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-white to-gray-300 mx-auto rounded-full"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Image -->
+            <div class="relative">
+              <div class="w-full max-w-md mx-auto">
+                <div class="glass rounded-2xl p-6 text-right h-full">
+                  <img src="assets/images/profile.jpeg" alt="Nur Balla." class="w-full h-full object-cover rounded-xl">
+                  <div class="mt-6 text-center">
+                    <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                  
+                      <span class="text-white font-medium">Software Engineer</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side - Content -->
+
+            
+
+                    <div class="space-y-8">
+
+                      <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/30 hover:shadow-xl transition-shadow duration-300">
+
+                        <p class="text-lg text-gray-800 leading-relaxed">
+
+                          Hi, I am <span class="font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">Nur Balla</span> 
+
+                        I am a highly motivated and genuinely passionate as computer science graduate with a passion for developing technical skills in programming, software development, object-oriented design and software testing. Having a strong educational foundation, technical skills and been fascinated by technology. With a degree of computer science from Western Mindanao State University.
+
+                        </p>
+
+                        
+                <span class="font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">What I Do</span> 
+                <div class="space-y-4">
+                  <div class="flex items-start space-x-3">
+                    <i class="fas fa-code text-black mt-1"></i>
+                    <p class="text-black/80">Software Development & Programming</p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <i class="fas fa-object-group text-black mt-1"></i>
+                    <p class="text-black/80">Object-Oriented Design</p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <i class="fas fa-bug text-black mt-1"></i>
+                    <p class="text-black/80">Software Testing & Quality Assurance</p>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <i class="fas fa-laptop-code text-black mt-1"></i>
+                    <p class="text-black/80">Web Development & Design</p>
+                  </div>
+                </div>
+              
+
+                      </div>
+
+                      
+
+                      <div class="flex flex-col sm:flex-row gap-4">
+
+                        <a href="assets/BALLA-CV.docx" download
+
+                           class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold rounded-2xl shadow-lg hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
+
+                          <i class="fas fa-cloud-download-alt mr-3"></i>
+
+                          Download CV
+
+                        </a>
+
+                        <a href="#contact" 
+
+                           class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold rounded-2xl shadow-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
+
+                          <i class="fas fa-envelope mr-3"></i>
+
+                          Get In Touch
+
+                        </a>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+              
+              
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      ]<section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-900 via-cyan-900 to-emerald-800 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+
+            <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Skills</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-teal-500 to-cyan-600 mx-auto rounded-full"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Computer Expertise -->
+            <div class="glass rounded-2xl p-8 card-hover">
+              <div class="w-16 h-16 bg-gradient-to-br from-white to-gray-200 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fas fa-desktop text-gray-900 text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold gradient-text mb-4">Computer Expertise</h3>
+              <ul class="space-y-3 text-white/80">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Troubleshooting</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Cybersecurity</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>UI/UX Design</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Database Management</span>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Programming -->
+            <div class="glass rounded-2xl p-8 card-hover">
+              <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fas fa-code text-white text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold gradient-text mb-4">Programming</h3>
+              <ul class="space-y-3 text-white/80">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Software Development</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Object-Oriented Design</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Software Testing</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-white mr-3"></i>
+                  <span>Web Development</span>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Languages -->
+            <div class="glass rounded-2xl p-8 card-hover">
+              <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fas fa-language text-white text-2xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold gradient-text mb-4">Languages</h3>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                  <span class="text-white/80">English</span>
+                  <span class="text-white font-medium">Intermediate</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-white/80">Tagalog</span>
+                  <span class="text-white font-medium">Advanced Conversational</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-white/80">Tausug</span>
+                  <span class="text-white font-medium">Advanced Conversational</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <style>
+        .skill-card-horiz {
+
+          opacity: 0;
+
+          transform: translateY(40px) scale(0.98);
+
+          transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+
+        }
+
+        .skill-card-horiz.visible {
+
+          opacity: 1;
+
+          transform: translateY(0) scale(1);
+
+        }
+
+        @media (max-width: 1023px) {
+
+          .lg\:grid-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+        }
+
+        @media (max-width: 639px) {
+
+          .sm\:grid-cols-2 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+
+        }
+
+        /* Dark geometric background for skills section */
+
+        #skills::before {
+
+          content: '';
+
+          position: absolute;
+
+          top: -120px;
+
+          left: -120px;
+
+          width: 400px;
+
+          height: 400px;
+
+          background: linear-gradient(135deg, #0ea5e9cc 40%, transparent 100%), radial-gradient(circle at 40% 40%, #1e293b88 60%, transparent 100%);
+
+          border-radius: 30% 70% 60% 40%/60% 30% 70% 40%;
+
+          z-index: 0;
+
+        }
+
+        #skills::after {
+
+          content: '';
+
+          position: absolute;
+
+          bottom: -140px;
+
+          right: -140px;
+
+          width: 420px;
+
+          height: 420px;
+
+          background: linear-gradient(225deg, #22d3ee99 40%, transparent 100%), radial-gradient(circle at 60% 60%, #33415577 60%, transparent 100%);
+
+          border-radius: 60% 40% 30% 70%/40% 60% 30% 70%;
+
+          z-index: 0;
+
+        }
+
+        #skills > div {
+
+          position: relative;
+
+          z-index: 1;
+
+        }
+
+      </style>
+
+      <script>
+
+        // Staggered animation for horizontal grid
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+          function revealSkillsHoriz() {
+
+            const cards = document.querySelectorAll('.skill-card-horiz');
+
+            const grid = document.querySelector('.grid');
+
+            if (!grid) return;
+
+            const rect = grid.getBoundingClientRect();
+
+            if (rect.top < window.innerHeight - 100) {
+
+              cards.forEach((card, idx) => {
+
+                setTimeout(() => {
+
+                  card.classList.add('visible');
+
+                }, idx * 200);
+
+              });
+
+              window.removeEventListener('scroll', revealSkillsHoriz);
+
+            }
+
+          }
+
+          window.addEventListener('scroll', revealSkillsHoriz);
+
+          setTimeout(revealSkillsHoriz, 400);
+
+        });
+
+      </script>
+
+
+
+
+
+      <!-- Education Section -->
+
+      <section id="education" class="py-16 px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-4xl mx-auto">
+
+          <div class="text-center mb-12">
+
+           
+            <h3 class="text-4xl font-bold gradient-text mb-4">Education</h3>
+
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto rounded-full"></div>
+
+        
+          </div>
+
+          <div class="relative">
+
+            <div class="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-200 via-blue-400 to-blue-200 rounded-full hidden sm:block"></div>
+
+            <div class="space-y-12 pl-0 sm:pl-20">
+              
+              <!-- High School -->
+
+              <div class="relative flex items-start education-flash">
+                <div class="hidden sm:flex flex-col items-center mr-8 min-w-[40px]">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl shadow-lg"><i class="fas fa-school"></i></span>
+                  <span class="flex-1 w-px bg-blue-200"></span>
+                </div>
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg border border-blue-100 p-6 flex-1">
+                  <h4 class="text-xl font-semibold text-blue-700">Talon-talon National High School</h4>
+                  <p class="text-gray-700">Junior High School</p>
+                  <div class="text-gray-500 mt-2">(S.Y. 2015 - 2019)</div>
+                </div>
+              </div>
+              <!-- Senior High School -->
+              <div class="relative flex items-start education-flash">
+                <div class="hidden sm:flex flex-col items-center mr-8 min-w-[40px]">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl shadow-lg"><i class="fas fa-user-graduate"></i></span>
+                  <span class="flex-1 w-px bg-blue-200"></span>
+                </div>
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg border border-blue-100 p-6 flex-1">
+                  <h4 class="text-xl font-semibold text-blue-700">Universidad de Zamboanga</h4>
+                  <p class="text-gray-700">Senior High School</p>
+                  <div class="text-gray-500 mt-2">(S.Y. 2019 - 2021)</div>
+                </div>
+              </div>
+
+              <!-- College -->
+              <div class="relative flex items-start education-flash">
+                <div class="hidden sm:flex flex-col items-center mr-8 min-w-[40px]">
+                  <span class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white text-2xl shadow-lg"><i class="fas fa-university"></i></span>
+                </div>
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl shadow-lg border border-blue-100 p-6 flex-1">
+                  <h4 class="text-xl font-semibold text-blue-700">Western Mindanao State University</h4>
+                  <p class="text-gray-700">Bachelor in Science in Computer Science</p>
+                  <div class="text-gray-500 mt-2">Expected Graduation : June 2026</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activities Section -->
+      <section id="activities" class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 text-white relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-16">
+            <h3 class="text-4xl font-bold gradient-text mb-4">Activities</h3>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto rounded-full"></div>
+          </div>
+          <!-- Training Section -->
+
+          <div class="mb-20">
+            <h4 class="text-2xl font-bold gradient-text mb-8 text-center">Training</h4>
+            <div class="max-w-4xl mx-auto">
+              <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="p-8">
+                  <div class="flex items-start justify-between mb-6">
+                    <div>
+                      <h5 class="text-xl font-bold text-gray-900 mb-2">Stack Web Development Bootcamp</h5>
+                      <p class="text-blue-600 font-medium mb-1">CodeMasterBootcamps.com</p>
+                      <p class="text-gray-500 text-sm">Duration: 12 weeks</p>
+                    </div>
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center">
+                      <i class="fas fa-certificate text-blue-600 text-xl"></i>
+                    </div>
+                  </div>
+                  <div class="space-y-4">
+                    <div class="flex items-start">
+                      <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                      <p class="text-gray-700">Covering front-end and back-end technologies</p>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                      <p class="text-gray-700">Successfully completed real-world projects, including a collaborative web application, gaining hands-on experience in creating responsive and dynamic web solutions</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Interests Section -->
+          <div>
+            <h4 class="text-2xl font-bold text-white-800 mb-8 text-center">Interests</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-palette text-purple-600 text-2xl"></i>
+                </div>
+                <h5 class="font-semibold text-gray-900">Sketching and Painting</h5>
+              </div>
+              <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-pink-100 to-pink-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-camera text-pink-600 text-2xl"></i>
+                </div>
+                <h5 class="font-semibold text-gray-900">Photo and Video Editing</h5>
+              </div>
+              <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-laptop-code text-blue-600 text-2xl"></i>
+                </div>
+                <h5 class="font-semibold text-gray-900">Creating and Designing Web</h5>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- Contact Section -->
+
+      <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-900 text-white relative z-10">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <h3 class="text-4xl font-bold gradient-text mb-4">Contact Me</h3>
+            <div class="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto rounded-full"></div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+              <!-- Phone -->
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-phone text-blue-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-2">Phone</h4>
+                <p class="text-gray-600">+639305215617</p>
+              </div>
+
+              <!-- Email -->
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-envelope text-cyan-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-2">Email</h4>
+                <p class="text-gray-600">nurballa757@gmail.com</p>
+              </div>
+
+
+
+              <!-- Address -->
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-map-marker-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-2">Address</h4>
+                <p class="text-gray-600">JW. Village Logoy Diutay<br />Zamboanga City<br />Philippines 7000</p>
+              </div>
+            </div>
+
+
+
+            <!-- Contact Button -->
+
+            <div class="text-center mt-10">
+              <a href="mailto:nurballa757@gmail.com" 
+                 class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-700 hover:to-cyan-700 transition-all duration-300">
+                <i class="fas fa-envelope mr-2"></i>
+                Get In Touch
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+     </main>
+     <!-- Footer -->
+
+    <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-4 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center">
+          <div class="flex justify-center space-x-6">
+            <a href="#" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-linkedin text-xl"></i>
+            </a>
+            <a href="#" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-github text-xl"></i>
+            </a>
+            <a href="#" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-300">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+          </div>     
+        </div>
+      </div>
+    </footer>
+
+
+
+    <script>
+
+      // Enhanced smooth scrolling for navigation links
+
+      document.addEventListener('DOMContentLoaded', function() {
+
+        // Smooth scrolling for all navigation links
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+          anchor.addEventListener('click', function (e) {
+
+            e.preventDefault();
+
+            const href = this.getAttribute('href');
+
+            const target = document.querySelector(href);
+
+            
+
+            if (target) {
+
+              // Calculate offset for fixed header
+
+              const headerHeight = document.querySelector('header').offsetHeight;
+
+              const targetPosition = target.offsetTop - headerHeight - 20; // 20px extra padding
+
+              
+
+              window.scrollTo({
+
+                top: targetPosition,
+
+                behavior: 'smooth'
+
+              });
+
+              
+
+              // Update active navigation link
+
+              updateActiveNavLink(href);
+
+            }
+
+          });
+
+        });
+
+
+
+        // Function to update active navigation link
+
+        function updateActiveNavLink(activeHref) {
+
+          const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+          navLinks.forEach(link => {
+
+            link.classList.remove('text-blue-300', 'border-blue-300');
+
+            link.classList.add('text-white');
+
+            if (link.getAttribute('href') === activeHref) {
+
+              link.classList.remove('text-white');
+
+              link.classList.add('text-blue-300', 'border-blue-300');
+
+            }
+
+          });
+
+        }
+
+
+
+        // Active navigation highlighting on scroll
+
+        window.addEventListener('scroll', () => {
+
+          const sections = document.querySelectorAll('section[id]');
+
+          const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+          const headerHeight = document.querySelector('header').offsetHeight;
+
+          
+
+          let current = '';
+
+          sections.forEach(section => {
+
+            const sectionTop = section.offsetTop - headerHeight - 100;
+
+            const sectionHeight = section.clientHeight;
+
+            if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+
+              current = section.getAttribute('id');
+
+            }
+
+          });
+
+
+
+          navLinks.forEach(link => {
+
+            link.classList.remove('text-blue-300', 'border-blue-300');
+
+            link.classList.add('text-white');
+
+            if (link.getAttribute('href') === `#${current}`) {
+
+              link.classList.remove('text-white');
+
+              link.classList.add('text-blue-300', 'border-blue-300');
+
+            }
+
+          });
+
+        });
+
+
+
+        // Set initial active state
+
+        updateActiveNavLink('#home');
+
+
+
+        // Sequential flash-in animation for education section
+
+        function sequentialFlashIn() {
+
+          const containers = document.querySelectorAll('.education-flash');
+
+          containers.forEach((el) => el.classList.remove('flash-in'));
+
+          containers.forEach((el, idx) => {
+
+            setTimeout(() => {
+
+              el.classList.add('flash-in');
+
+            }, idx * 1400); // 1400ms delay between each for even slower effect
+
+          });
+
+        }
+
+        // Trigger when education section is in view
+
+        function isElementInViewport(el) {
+
+          const rect = el.getBoundingClientRect();
+
+          return (
+
+            rect.top < window.innerHeight &&
+
+            rect.bottom > 0
+
+          );
+
+        }
+
+        let educationAnimated = false;
+
+        window.addEventListener('scroll', function() {
+
+          if (educationAnimated) return;
+
+          const educationSection = document.getElementById('education');
+
+          if (isElementInViewport(educationSection)) {
+
+            sequentialFlashIn();
+
+            educationAnimated = true;
+
+          }
+
+        });
+
+        // Also trigger if already in view on load
+
+        setTimeout(() => {
+
+          const educationSection = document.getElementById('education');
+
+          if (!educationAnimated && isElementInViewport(educationSection)) {
+
+            sequentialFlashIn();
+
+            educationAnimated = true;
+
+          }
+
+        }, 500);
+
+      });
+
+    </script>
+
+  </body>
+
+</html>
